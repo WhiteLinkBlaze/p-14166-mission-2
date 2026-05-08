@@ -2,8 +2,13 @@ package com.back.domain.question;
 
 import com.back.global.DataNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -31,6 +36,12 @@ public class QuestionService {
         if(opQ.isEmpty())throw new DataNotFoundException("question not found");
         return opQ.get();
     }
+    public Page<Question> getList(int page){
+        List<Sort.Order> sorts = new ArrayList<>();
+        sorts.add(Sort.Order.desc("createDate"));
+        Pageable pageable = PageRequest.of(page,10, Sort.by(sorts));
+        return this.questionRepository.findAll(pageable);
+    }
     public List<Question> findAll() {
         return this.questionRepository.findAll();
     }
@@ -40,7 +51,6 @@ public class QuestionService {
     public Question findBySubject(String subject) {
         return this.questionRepository.findBySubject(subject);
     }
-
     public Question findBySubjectAndContent(String subject, String content) {
         return this.questionRepository.findBySubjectAndContent(subject,content);
     }
