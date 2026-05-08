@@ -75,7 +75,7 @@ public class QuestionTest {
     @DisplayName("Test Delete Question")
     void testDelQuestion(){
         Question q = this.questionService.write("delete subject", "delete content");
-        int id = q.getId();
+        long id = q.getId();
 
         Optional<Question> opFindQ = this.questionService.findById(id);
         assertTrue(opFindQ.isPresent());

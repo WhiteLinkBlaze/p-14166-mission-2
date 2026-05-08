@@ -45,7 +45,7 @@ public class QuestionService {
     public List<Question> findAll() {
         return this.questionRepository.findAll();
     }
-    public Optional<Question> findById(int id){
+    public Optional<Question> findById(long id){
         return this.questionRepository.findById(id);
     }
     public Question findBySubject(String subject) {

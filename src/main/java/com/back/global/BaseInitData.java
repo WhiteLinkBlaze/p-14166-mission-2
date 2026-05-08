@@ -4,6 +4,8 @@ import com.back.domain.answer.Answer;
 import com.back.domain.answer.AnswerService;
 import com.back.domain.question.Question;
 import com.back.domain.question.QuestionService;
+import com.back.domain.user.SiteUser;
+import com.back.domain.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationRunner;
@@ -19,6 +21,7 @@ public class BaseInitData {
     private BaseInitData self;
     private final QuestionService questionService;
     private final AnswerService answerService;
+    private final UserService userService;
 
     @Bean
     ApplicationRunner BaseInit() {
@@ -35,6 +38,8 @@ public class BaseInitData {
             Answer ans1 = answerService.write(q1, "sbb입니다.");
             Answer ans2 = answerService.write(q1, "스위스 연방 철도(Swiss Federal Railways)의 약자입니다.");
             Answer ans3 = answerService.write(q2, "네 자동으로 생성됩니다.");
+
+            SiteUser user = userService.create("name","email@email.co", "password");
         }
     }
 }

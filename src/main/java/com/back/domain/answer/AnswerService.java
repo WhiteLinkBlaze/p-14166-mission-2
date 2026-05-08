@@ -17,7 +17,7 @@ public class AnswerService {
         return ans;
     }
 
-    public Optional<Answer> findById(int id){
+    public Optional<Answer> findById(long id){
         return answerRepository.findById(id);
     }
 }
