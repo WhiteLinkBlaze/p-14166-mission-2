@@ -4,6 +4,8 @@ package com.back.domain.user;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
-
+    private final UserSecurityService userSecurityService;
     @GetMapping("/signup")
     public String signup(UserCreateForm userCreateForm){
         return "signup_form";
@@ -44,4 +46,10 @@ public class UserController {
         }
         return "redirect:/";
     }
+    @GetMapping("/login")
+    public String login(){
+        return "login_form";
+    }
+    @GetMapping("/logout")
+    public String logout(){return "redirect:/";}
 }
