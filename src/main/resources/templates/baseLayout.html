@@ -18,5 +18,11 @@
 <nav th:replace="~{navbar :: navbarFragment}"></nav>
 <!-- 본문 시작 -->
 <th:block layout:fragment="content"></th:block>
+<!-- 본문 끝 -->
+<!-- Bootstrap JS -->
+<script th:src="@{/css/bootstrap.min.js}"></script>
+<!-- 자바스크립트 Start -->
+<th:block layout:fragment="script"></th:block>
+<!-- 자바스크립트 End -->
 </body>
 </html>

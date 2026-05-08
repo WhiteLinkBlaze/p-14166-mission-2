@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -14,6 +15,7 @@ import org.springframework.security.web.servlet.util.matcher.PathPatternRequestM
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
     // temporal-thing
     private static final String[] WHITE_LIST = {
@@ -27,14 +29,15 @@ public class SecurityConfig {
                         .permitAll() // 허용
                         .requestMatchers(WHITE_LIST)
                         .permitAll()
-                .requestMatchers(PathRequest.toStaticResources().atCommonLocations())
-                .permitAll()
-                .anyRequest().authenticated())
+                        .requestMatchers(PathRequest.toStaticResources().atCommonLocations())
+                        .permitAll()
+                        .anyRequest().authenticated())
                 // temporal-thing 배포에는 아래 코드를 지울 것
                 .csrf(csrf -> csrf
                         .ignoringRequestMatchers(PathRequest.toH2Console()))
                 .headers((headers)->headers
                         .frameOptions(frame -> frame.sameOrigin()))
+                // temporal-thing 여기까지
                 .formLogin((formLogin) ->
                         formLogin
                                 .loginPage("/user/login")
