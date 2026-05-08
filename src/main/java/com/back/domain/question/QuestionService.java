@@ -1,5 +1,6 @@
 package com.back.domain.question;
 
+import com.back.domain.user.SiteUser;
 import com.back.global.DataNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -8,6 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -17,21 +19,22 @@ import java.util.Optional;
 public class QuestionService {
     private final QuestionRepository questionRepository;
 
-    public Question write(String subject, String content) {
-        Question q1 = new Question(subject, content);
+    public Question write(String subject, String content, SiteUser user) {
+        Question q1 = new Question(subject, content, user);
         this.questionRepository.save(q1);
         return q1;
     }
     public Question modify(Question q, String subject, String content) {
         q.setSubject(subject);
         q.setContent(content);
+        q.setModifyDate(LocalDateTime.now());
         this.questionRepository.save(q);
         return q;
     }
     public void delete(Question q) {
         this.questionRepository.delete(q);
     }
-    public Question getQuestion(int id){
+    public Question getQuestion(long id){
         Optional<Question> opQ = this.findById(id);
         if(opQ.isEmpty())throw new DataNotFoundException("question not found");
         return opQ.get();
