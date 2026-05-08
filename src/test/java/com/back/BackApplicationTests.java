@@ -25,14 +25,5 @@ class BackApplicationTests {
     @Test
     @DisplayName("TestSet")
     void test(){
-        for(long i=1;i<=300; i++){
-            String subject = String.format("테스트 데이터입니다:[%03d]", i);
-            String content = "내용무";
-            Question question = this.questionService.write(subject, content);
-            for(long j=1;j<=5; j++){
-                content = String.format("테스트 응답입니다:[%03d]",j);
-                this.answerService.write(question,content);
-            }
-        }
     }
 }

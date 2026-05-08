@@ -39,7 +39,20 @@ public class BaseInitData {
             Answer ans2 = answerService.write(q1, "스위스 연방 철도(Swiss Federal Railways)의 약자입니다.");
             Answer ans3 = answerService.write(q2, "네 자동으로 생성됩니다.");
 
-            SiteUser user = userService.create("name","email@email.co", "password");
+            SiteUser user = userService.create("admin","email@email.co", "admin_password");
+            work2();
+        }
+    }
+
+    void work2(){
+        for(long i=1;i<=300; i++){
+            String subject = String.format("테스트 데이터입니다:[%03d]", i);
+            String content = "내용무";
+            Question question = this.questionService.write(subject, content);
+            for(long j=1;j<=5; j++){
+                content = String.format("테스트 응답입니다:[%03d]",j);
+                this.answerService.write(question,content);
+            }
         }
     }
 }
