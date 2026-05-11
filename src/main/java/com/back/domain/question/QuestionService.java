@@ -34,6 +34,13 @@ public class QuestionService {
     public void delete(Question q) {
         this.questionRepository.delete(q);
     }
+
+    public void vote(Question q, SiteUser user){
+        q.getVoter().add(user);
+        this.questionRepository.save(q);
+    }
+
+
     public Question getQuestion(long id){
         Optional<Question> opQ = this.findById(id);
         if(opQ.isEmpty())throw new DataNotFoundException("question not found");

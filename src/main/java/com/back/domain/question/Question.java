@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -23,6 +24,8 @@ public class Question extends BaseEntity {
     private List<Answer> answerList;
     @ManyToOne(fetch = FetchType.LAZY)
     private SiteUser author;
+    @ManyToMany(fetch = FetchType.LAZY)
+    private Set<SiteUser> voter;
 
     public Question(String subject, String content, SiteUser user) {
         this.subject = subject;

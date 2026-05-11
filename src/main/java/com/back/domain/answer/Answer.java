@@ -3,13 +3,12 @@ package com.back.domain.answer;
 import com.back.domain.question.Question;
 import com.back.domain.user.SiteUser;
 import com.back.global.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.Set;
 
 @Entity
 @Getter
@@ -22,6 +21,8 @@ public class Answer extends BaseEntity {
     private String content;
     @ManyToOne(fetch=FetchType.LAZY)
     private SiteUser author;
+    @ManyToMany(fetch= FetchType.LAZY)
+    private Set<SiteUser> voter;
 
     public Answer(Question question, String content)
     {

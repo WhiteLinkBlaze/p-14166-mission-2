@@ -38,6 +38,9 @@ public class QuestionController {
         model.addAttribute("question", question);
         return "question_detail";
     }
+
+
+    //cre
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/create")
     public String questionCreate(QuestionForm questionForm, String subject, String content) {
@@ -53,7 +56,7 @@ public class QuestionController {
         this.questionService.write(questionForm.getSubject(),questionForm.getContent(), user);
         return "redirect:/question/list";
     }
-
+    //mod
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/modify/{id}")
     public String questionModify(QuestionForm questionForm, @PathVariable("id") Integer id, Principal principal){
@@ -77,6 +80,7 @@ public class QuestionController {
         return String.format("redirect:/question/detail/%d", id);
     }
 
+    //del
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/delete/{id}")
     public String questionDelete(Principal principal, @PathVariable("id") Integer id){
@@ -86,5 +90,16 @@ public class QuestionController {
         }
         questionService.delete(question);
         return "redirect:/";
+    }
+
+
+    //vote
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/vote/{id}")
+    public String quetionVote(Principal principal,@PathVariable("id")Integer id){
+        Question question = questionService.getQuestion(id);
+        SiteUser user = userService.getUser(principal.getName());
+        questionService.vote(question,user);
+        return String.format("redirect:/question/detail/%d", id);
     }
 }
