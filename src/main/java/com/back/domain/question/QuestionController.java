@@ -1,5 +1,6 @@
 package com.back.domain.question;
 
+import com.back.CommonUtil;
 import com.back.domain.answer.AnswerForm;
 import com.back.domain.user.SiteUser;
 import com.back.domain.user.UserService;
@@ -22,6 +23,7 @@ import java.security.Principal;
 public class QuestionController {
     private final QuestionService questionService;
     private final UserService userService;
+    private final CommonUtil commonUtil;
 
     @GetMapping({"/list","/"})
     public String list(Model model,
@@ -36,6 +38,8 @@ public class QuestionController {
     {
         Question question = questionService.getQuestion(id);
         model.addAttribute("question", question);
+        model.addAttribute("answerForm", answerForm);
+        model.addAttribute("commonUtil",commonUtil);
         return "question_detail";
     }
 
